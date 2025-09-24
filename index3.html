@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>اللغز الأول — رحلة الكنز</title>
+
+  <!-- أيقونات + خط -->
+  <script src="https://kit.fontawesome.com/4a2f1a6f9d.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+
+  <style>
+    :root{
+      --green:#006c35;
+      --green-2:#0aa45a;
+      --bg:#f6fff8;
+      --card:#fff;
+      --muted:#6b6b6b;
+      --accent:#d4af37;
+      --dark:#1a1a1a;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Cairo",sans-serif;
+      background: linear-gradient(135deg,#f9fff9 0%, #ecf9ee 100%);
+      color:var(--dark);
+      padding:18px;
+      line-height:1.6;
+      animation: fadeIn .8s ease-in-out;
+    }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* Header */
+    .header{
+      background:var(--card);
+      padding:18px;
+      border-bottom:5px solid var(--green);
+      border-radius:0 0 14px 14px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+      text-align:center;
+      margin-bottom:18px;
+    }
+    .header h1{color:var(--green);font-size:clamp(22px,4vw,32px);font-weight:900}
+    .header p{color:var(--muted);margin-top:6px;font-weight:600}
+
+    /* Card */
+    .card{
+      background:var(--card);
+      max-width:720px;
+      margin:0 auto;
+      padding:22px;
+      border-radius:14px;
+      box-shadow:0 12px 30px rgba(10,80,30,0.05);
+      text-align:center;
+      transition:transform .3s;
+    }
+    .card:hover{transform:translateY(-4px)}
+
+    /* السؤال */
+    .question {
+      margin-top:8px;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+      font-size:18px;
+      font-weight:700;
+      color:var(--dark);
+    }
+
+    /* خيارات */
+    .options{
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+    .opt-btn{
+      background:#f3f9f3;
+      border:2px solid transparent;
+      padding:14px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:16px;
+      transition: all .25s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+    }
+    .opt-btn:hover{
+      background:var(--green);
+      color:#fff;
+      border-color:var(--green);
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(0,108,53,0.2);
+    }
+    .opt-btn.correct{
+      border-color:var(--green);
+      background:linear-gradient(90deg, rgba(0,108,53,0.08), #f3fff6);
+    }
+
+    /* كلمة السر */
+    .secret-box{
+      margin-top:18px;
+      padding:14px;
+      border-radius:12px;
+      background:linear-gradient(90deg,#f6fff6,#f0fff4);
+      border:2px solid rgba(0,108,53,0.06);
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      animation: fadeIn .7s ease;
+    }
+    .secret-title{font-size:16px;color:var(--muted);margin-bottom:6px}
+    .secret-value{
+      color:var(--green);
+      font-weight:900;
+      font-size:clamp(20px,5vw,30px);
+      letter-spacing:1px;
+    }
+
+    /* زر المسح */
+    .scan-btn{
+      margin-top:14px;
+      background:var(--green);
+      color:#fff;
+      padding:12px 18px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      font-size:15px;
+      box-shadow:0 8px 20px rgba(0,108,53,0.16);
+      transition:all .25s ease;
+    }
+    .scan-btn:hover{background:var(--green-2); transform:translateY(-3px)}
+
+    /* الكاميرا */
+    #reader{
+      margin:14px auto 6px auto;
+      width:100%;
+      max-width:420px;
+      display:none;
+    }
+
+    /* السر الثاني */
+    .reveal2{
+      margin-top:14px;
+      background:#fffbe6;
+      border:1px solid rgba(212,175,55,0.12);
+      padding:12px;
+      border-radius:10px;
+      font-weight:800;
+      color:#b06a00;
+      display:none;
+    }
+.footer{background:var(--card);padding:18px;border-top:4px solid var(--green);border-radius:18px 18px 0 0;margin-top:18px;box-shadow:0 -3px 8px rgba(0,0,0,0.05);text-align:center}
+.footer .socials a{margin:0 8px;color:var(--green);font-size:20px}@media(max-width:520px){.btn{min-width:140px;padding:10px 14px}}
+
+
+    @media(min-width:700px){ .options{grid-template-columns:repeat(2,1fr)} }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1><i class="fa-solid fa-puzzle-piece"></i> اللغز الثاني</h1>
+    <p>أجيبي أولًا على السؤال لتظهري كلمة السر الأولى</p>
+  </header>
+
+  <main class="card">
+    <!-- السؤال -->
+    <div class="question" id="questionText">❓ ما هو تاريخ <strong>اليوم الوطني السعودي</strong>؟</div>
+
+    <div class="options" id="optionsArea">
+      <button class="opt-btn" data-value="1" onclick="checkAnswer(this)">1 محرم</button>
+      <button class="opt-btn" data-value="2" onclick="checkAnswer(this)">22 فبراير</button>
+      <button class="opt-btn" data-value="3" onclick="checkAnswer(this)">23 سبتمبر</button>
+      <button class="opt-btn" data-value="4" onclick="checkAnswer(this)">24 سبتمبر</button>
+    </div>
+
+    <!-- السر الأول + زر مسح باركود للثاني -->
+    <div class="secret-box" id="secretBox">
+      <div class="secret-title">🎉 مبروك! حصلتِ على كلمة السر الأولى:</div>
+      <div class="secret-value" id="firstSecret">الوطن</div>
+      <button class="scan-btn" id="openScannerBtn"><i class="fa-solid fa-camera"></i> امسح باركود كلمة السر الثانية</button>
+      <div id="reader"></div>
+      <div class="reveal2" id="secondSecretBox">
+        كلمة السر الثانية: <span id="secondSecretValue"></span><br>
+        <a href="puzzle3.html" class="scan-btn" style="text-decoration:none;display:inline-block;margin-top:10px"><i class="fa-solid fa-arrow-right"></i> انتقل للغز الثالث</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>مصممة الموقع: روان علي القرني</div>
+    <div class="socials" style="margin-top:8px">
+      <a href="https://www.linkedin.com/in/rawan-alqrni-05672833b" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://x.com/_8d6c?s=11" target="_blank"><i class="fa-brands fa-square-x-twitter"></i></a>
+      <a href="mailto:444018279@stu.bu.edu.sa"><i class="fa-solid fa-envelope"></i></a>
+      <a href="tel:+966534906295"><i class="fa-solid fa-phone"></i></a>
+    </div>
+  </footer>
+
+<script>
+  const correctAnswer = "3"; 
+  let answered = false;
+
+  function checkAnswer(btn){
+    if(answered) return;
+    const value = btn.dataset.value;
+    if(value === correctAnswer){
+      btn.classList.add("correct");
+      answered = true;
+      document.getElementById("secretBox").style.display = "flex";
+    } else {
+      alert("❌ إجابة خاطئة، جرّبي مرة أخرى!");
+    }
+  }
+
+  // QR Scanner
+  const openBtn = document.getElementById("openScannerBtn");
+  const readerDiv = document.getElementById("reader");
+  const secondSecretBox = document.getElementById("secondSecretBox");
+  const secondSecretValue = document.getElementById("secondSecretValue");
+  let scanner;
+
+  openBtn.addEventListener("click", ()=>{
+    readerDiv.style.display = "block";
+    openBtn.style.display = "none";
+    scanner = new Html5Qrcode("reader");
+    scanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: 250 },
+      qrCodeMessage =>{
+        scanner.stop();
+        readerDiv.style.display = "none";
+        secondSecretBox.style.display = "block";
+        secondSecretValue.textContent = qrCodeMessage.trim();
+      }
+    ).catch(err=>alert("⚠️ لم يتم فتح الكاميرا: "+err));
+  });
+</script>
+
+</body>
+</html>
+
+
+
